@@ -14,6 +14,7 @@ with lib;
     font = mkOption { type = types.str; };
     pictures = mkOption { type = types.str; };
     screenshots = mkOption { type = types.str; };
+    avatar = mkOption { type = types.str; };
     scheme = mkOption { type = types.path; };
   };
 
@@ -26,6 +27,7 @@ with lib;
     font = "JetBrainsMono Nerd Font";
     pictures = "${config.home_path}/Pictures";
     screenshots = "${config.pictures}/Screenshots";
+    avatar = "${config.pictures}/8ball.png";
     scheme = "${pkgs.base16-schemes}/share/themes/caroline.yaml";
   };
 }

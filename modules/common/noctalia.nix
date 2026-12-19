@@ -101,14 +101,16 @@ in
         weather
         ;
 
-      shell.font_family = config.font;
+      shell = {
+        font_family = config.font;
+        avatar_path = config.avatar;
+        screenshot.directory = config.screenshots;
+      };
 
       wallpaper = {
         enabled = true;
         directory = "${config.pictures}/Wallpapers";
       };
-
-      shell.screenshot.directory = config.screenshots;
 
       lockscreen.transition = [ "fade" ];
 
