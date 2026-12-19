@@ -105,8 +105,10 @@ in
 
       wallpaper = {
         enabled = true;
-        default.path = config.wallpaper;
+        directory = "${config.pictures}/Wallpapers";
       };
+
+      shell.screenshot.directory = config.screenshots;
 
       lockscreen.transition = [ "fade" ];
 
