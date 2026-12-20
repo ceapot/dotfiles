@@ -1,6 +1,9 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 let
-  colors = config.lib.stylix.colors.withHashtag;
+  session = {
+    user = config.username;
+    command = "${pkgs.coreutils}/bin/env XDG_SESSION_TYPE=wayland ${config.programs.umbriel.package}/bin/start-umbriel";
+  };
 in
 {
   programs = {
@@ -11,38 +14,11 @@ in
     };
   };
 
-  services.displayManager.noctalia-greeter = {
+  services.greetd = {
     enable = true;
-    settings.appearance = {
-      scheme = "Synced";
-      theme_mode = "dark";
-      font_family = config.font;
-      hide_logo = true;
-      power_buttons_position = "hidden";
-      scheme_selector_position = "hidden";
-      palette = {
-        primary = colors.base0D;
-        on_primary = colors.base00;
-        secondary = colors.base0E;
-        on_secondary = colors.base00;
-        tertiary = colors.base0C;
-        on_tertiary = colors.base00;
-        error = colors.base08;
-        on_error = colors.base00;
-        surface = colors.base00;
-        on_surface = colors.base05;
-        on_surface_variant = colors.base04;
-        surface_variant = colors.base01;
-        outline = colors.base03;
-        shadow = colors.base00;
-        hover = colors.base0C;
-        on_hover = colors.base00;
-      };
-    };
-
-    settings.clock = {
-      time_format = "{:%-I:%M}";
-      date_format = "";
+    settings = {
+      default_session = session;
+      initial_session = session;
     };
   };
 }
