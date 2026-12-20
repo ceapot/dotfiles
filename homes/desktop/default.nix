@@ -26,6 +26,7 @@
     "common/theme"
     "common/herdr"
     "common/opencode"
+    "common/skills"
 
     "gaming"
   ];
