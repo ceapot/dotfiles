@@ -17,6 +17,9 @@ in
       scheme = "Synced";
       theme_mode = "dark";
       font_family = config.font;
+      hide_logo = true;
+      power_buttons_position = "hidden";
+      scheme_selector_position = "hidden";
       palette = {
         primary = colors.base0D;
         on_primary = colors.base00;
@@ -35,6 +38,11 @@ in
         hover = colors.base0C;
         on_hover = colors.base00;
       };
+    };
+
+    settings.clock = {
+      time_format = "{:%-I:%M}";
+      date_format = "";
     };
   };
 }
