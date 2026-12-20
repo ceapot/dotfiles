@@ -29,6 +29,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
+
+    skills = {
+      url = "github:ceapot/skills";
+      flake = false;
+    };
   };
 
   outputs =

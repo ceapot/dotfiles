@@ -226,9 +226,26 @@
         "home-manager": "home-manager",
         "luciole": "luciole",
         "nixpkgs": "nixpkgs",
+        "skills": "skills",
         "stylix": "stylix",
         "umbriel": "umbriel",
         "zen-browser": "zen-browser"
+      }
+    },
+    "skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797806010,
+        "narHash": "sha256-RywlLtfXYLNNsGRAQgqFPdQPFovD/Q7IFyfrh1FeXC4=",
+        "owner": "ceapot",
+        "repo": "skills",
+        "rev": "5ea44f27a945d6a37e4f2f8bf76ef0e57a16d975",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ceapot",
+        "repo": "skills",
+        "type": "github"
       }
     },
     "stylix": {
