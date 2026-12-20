@@ -8,6 +8,7 @@ _: {
         mode = "dark";
       };
       animations = true;
+      plugins = [ "./herdr-opencode" ];
       session = {
         sidebar = "hide";
         thinking = "show";
