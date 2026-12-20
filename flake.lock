@@ -227,7 +227,8 @@
         "luciole": "luciole",
         "nixpkgs": "nixpkgs",
         "stylix": "stylix",
-        "umbriel": "umbriel"
+        "umbriel": "umbriel",
+        "zen-browser": "zen-browser"
       }
     },
     "stylix": {
@@ -382,6 +383,29 @@
       "original": {
         "owner": "noctalia-dev",
         "repo": "xdg-desktop-portal-umbriel",
+        "type": "github"
+      }
+    },
+    "zen-browser": {
+      "inputs": {
+        "home-manager": [
+          "home-manager"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797694948,
+        "narHash": "sha256-al4wL+1zoTAuaikOXM4fCxU01U4uaFD/6Rdy9Lca+tk=",
+        "owner": "0xc000022070",
+        "repo": "zen-browser-flake",
+        "rev": "f4df68259f265513ade93948c1e44b99947a1b13",
+        "type": "github"
+      },
+      "original": {
+        "owner": "0xc000022070",
+        "repo": "zen-browser-flake",
         "type": "github"
       }
     }

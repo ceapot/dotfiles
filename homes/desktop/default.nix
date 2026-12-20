@@ -8,6 +8,7 @@
     "common/alacritty"
     "common/fastfetch"
     "common/firefox"
+    "common/zen"
     "common/git"
     "common/home"
     "common/lazygit"
