@@ -39,6 +39,7 @@
 
       dig
       openssl
+      pass
       wl-clipboard
     ];
   };
