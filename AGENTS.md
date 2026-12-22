@@ -31,7 +31,7 @@ nix build .#nixosConfigurations.<host>.config.system.build.toplevel --dry-run
 nix build .#homeConfigurations.<home>.activationPackage --dry-run
 ```
 
-CI runs only the first four. It builds nothing, so dry-run builds are on you.
+CI runs the first four and evaluates both home configurations. It builds nothing, so dry-run builds are on you.
 
 ## Rules
 
