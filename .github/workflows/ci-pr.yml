@@ -46,6 +46,11 @@ jobs:
       - name: Flake check
         run: nix flake check --no-build
 
+      - name: Home configurations
+        run: |
+          nix eval --raw .#homeConfigurations.desktop.activationPackage.drvPath
+          nix eval --raw .#homeConfigurations.laptop.activationPackage.drvPath
+
       - name: Deadnix
         run: nix shell nixpkgs#deadnix --command deadnix --exclude result
 
