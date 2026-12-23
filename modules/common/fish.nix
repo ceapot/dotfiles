@@ -13,9 +13,6 @@
     lla = "lsd -lha --group-dirs=first";
     ls = "lsd --group-dirs=first";
     cat = "bat";
-    vim = "nvim";
-    vi = "nvim";
-    v = "nvim";
     lg = "lazygit";
     k = "kubectl";
   };
