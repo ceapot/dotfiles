@@ -34,7 +34,6 @@
   home = {
     packages = with pkgs; [
       spotify
-      obsidian
       kubectl
       helmfile
       kubernetes-helm
