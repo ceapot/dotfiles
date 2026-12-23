@@ -7,18 +7,23 @@ let
   skillNames = lib.filterAttrs (_: type: type == "directory") (
     builtins.readDir "${inputs.skills}/skills"
   );
-
-  linkSkill =
-    root: name: _:
-    lib.nameValuePair "${root}/${name}" {
-      source = "${inputs.skills}/skills/${name}";
-      recursive = true;
-    };
 in
 {
   home.file =
-    lib.mapAttrs' (linkSkill ".agents/skills") skillNames
-    // lib.mapAttrs' (linkSkill ".claude/skills") skillNames;
+    lib.mapAttrs' (
+      name: _:
+      lib.nameValuePair ".agents/skills/${name}" {
+        source = "${inputs.skills}/skills/${name}";
+        recursive = true;
+      }
+    ) skillNames
+    // lib.mapAttrs' (
+      name: _:
+      lib.nameValuePair ".claude/skills/${name}" {
+        source = "${inputs.skills}/skills/${name}";
+        recursive = true;
+      }
+    ) skillNames;
 
   xdg.configFile."opencode/plugins/opencode-pstack".source = "${inputs.skills}/vendor/oc-pstack";
 }
