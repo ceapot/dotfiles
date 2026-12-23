@@ -98,13 +98,13 @@
         };
         "extensions.ignoreRecommendations" = true;
         "extensions.autoUpdate" = "on";
-        "security.workspace.trust.untrustedFiles" = "open";
+        "security.workspace.trust.untrustedFiles" = "prompt";
         "debug.console.fontSize" = 21;
         "debug.console.fontFamily" = "${config.font}";
         "debug.internalConsoleOptions" = "openOnSessionStart";
         "chat.viewSessions.enabled" = true;
         "chat.mcp.gallery.enabled" = true;
-        "chat.agent.sandbox.enabled" = "off";
+        "chat.agent.sandbox.enabled" = "on";
         "update.mode" = "none";
         "yaml.customTags" = [ "!env_var scalar" ];
       };
