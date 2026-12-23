@@ -11,8 +11,8 @@
     steam = {
       enable = true;
       remotePlay.openFirewall = false;
-      dedicatedServer.openFirewall = true;
-      localNetworkGameTransfers.openFirewall = true;
+      dedicatedServer.openFirewall = false;
+      localNetworkGameTransfers.openFirewall = false;
 
       package = pkgs.steam.override {
         extraEnv = {
