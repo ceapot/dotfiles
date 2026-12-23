@@ -1,4 +1,9 @@
-_: {
+{
+  lib,
+  hostName,
+  ...
+}:
+{
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
   security.polkit.enable = true;
@@ -7,7 +12,7 @@ _: {
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    wireplumber.extraConfig = {
+    wireplumber.extraConfig = lib.optionalAttrs (hostName == "desktop") {
       "51-onboard-analog-profile" = {
         "monitor.alsa.rules" = [
           {
