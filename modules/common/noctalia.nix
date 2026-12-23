@@ -1,114 +1,116 @@
-{ config, lib, ... }:
-let
-  scale = 1.05;
-
-  bar = {
-    order = [ "default" ];
-    default = {
-      position = "top";
-      margin_ends = 0;
-      radius = 0;
-      thickness = builtins.floor (34 * scale);
-      inherit scale;
-      widget_spacing = 10;
-      start = [ "workspaces" ];
-      center = [ "clock" ];
-      end = [
-        "tray"
-        "notifications"
-        "volume"
-        "battery"
-        "session"
-      ];
-    };
-  };
-
-  widget = {
-    workspaces = {
-      show_labels = false;
-      hide_when_empty = true;
-      pill_scale = 0.875;
-    };
-    network.show_label = false;
-    volume.show_label = false;
-    battery.show_label = false;
-    clock.format = "{:%b %d  %-I:%M %p}";
-  };
-
-  monitors = {
-    DP-3 = {
-      width = 2560;
-      height = 1440;
-    };
-    eDP-1 = {
-      width = 1920;
-      height = 1080;
-    };
-  };
-
-  clockScale = 4.0;
-  loginY = size: size.height / 2.0 + 60.0;
-
-  lockscreen_widgets = {
-    enabled = true;
-    schema_version = 2;
-    widget_order = lib.attrNames lockscreenWidgets;
-    widget = lockscreenWidgets;
-  };
-
-  lockscreenWidgets = lib.concatMapAttrs (output: size: {
-    "lockscreen-login-box@${output}" = {
-      type = "login_box";
-      inherit output;
-      cx = size.width / 2.0;
-      cy = loginY size;
-      settings = {
-        layout = "compact";
-        show_unlock_hint = false;
-        background_opacity = 0.0;
-      };
-    };
-    "clock@${output}" = {
-      type = "clock";
-      inherit output;
-      cx = size.width / 2.0;
-      cy = loginY size - (55.0 + 18.0 * clockScale);
-      box_width = 120.0 * clockScale;
-      box_height = 40.0 * clockScale;
-      settings = {
-        format = "{:%-I:%M}";
-        background = false;
-      };
-    };
-  }) monitors;
-
-  location.auto_locate = true;
-
-  weather = {
-    enabled = true;
-    unit = "metric";
-  };
-in
+{ config, ... }:
 {
   programs.noctalia = {
     enable = true;
     settings = {
-      inherit
-        bar
-        widget
-        location
-        lockscreen_widgets
-        weather
-        ;
+      bar = {
+        order = [ "default" ];
+        default = {
+          position = "top";
+          margin_ends = 0;
+          radius = 0;
+          thickness = 35;
+          scale = 1.05;
+          widget_spacing = 10;
+          start = [ "workspaces" ];
+          center = [ "clock" ];
+          end = [
+            "tray"
+            "notifications"
+            "volume"
+            "battery"
+            "session"
+          ];
+        };
+      };
 
-      shell.font_family = config.font;
+      widget = {
+        workspaces = {
+          show_labels = false;
+          hide_when_empty = true;
+          pill_scale = 0.875;
+        };
+        network.show_label = false;
+        volume.show_label = false;
+        battery.show_label = false;
+        clock.format = "{:%b %d  %-I:%M %p}";
+      };
+
+      location.auto_locate = true;
+
+      weather = {
+        enabled = true;
+        unit = "metric";
+      };
+
+      lockscreen_widgets = {
+        enabled = true;
+        schema_version = 2;
+        widget_order = [
+          "clock@DP-3"
+          "clock@eDP-1"
+          "lockscreen-login-box@DP-3"
+          "lockscreen-login-box@eDP-1"
+        ];
+        widget = {
+          "clock@DP-3" = {
+            type = "clock";
+            output = "DP-3";
+            cx = 1280.0;
+            cy = 653.0;
+            box_width = 480.0;
+            box_height = 160.0;
+            settings = {
+              format = "{:%-I:%M}";
+              background = false;
+            };
+          };
+          "clock@eDP-1" = {
+            type = "clock";
+            output = "eDP-1";
+            cx = 960.0;
+            cy = 473.0;
+            box_width = 480.0;
+            box_height = 160.0;
+            settings = {
+              format = "{:%-I:%M}";
+              background = false;
+            };
+          };
+          "lockscreen-login-box@DP-3" = {
+            type = "login_box";
+            output = "DP-3";
+            cx = 1280.0;
+            cy = 780.0;
+            settings = {
+              layout = "compact";
+              show_unlock_hint = false;
+              background_opacity = 0.0;
+            };
+          };
+          "lockscreen-login-box@eDP-1" = {
+            type = "login_box";
+            output = "eDP-1";
+            cx = 960.0;
+            cy = 600.0;
+            settings = {
+              layout = "compact";
+              show_unlock_hint = false;
+              background_opacity = 0.0;
+            };
+          };
+        };
+      };
+
+      shell = {
+        font_family = config.font;
+        screenshot.directory = config.screenshots;
+      };
 
       wallpaper = {
         enabled = true;
         directory = "${config.pictures}/Wallpapers";
       };
-
-      shell.screenshot.directory = config.screenshots;
 
       lockscreen.transition = [ "fade" ];
 
