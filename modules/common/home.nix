@@ -13,8 +13,6 @@
       fontconfig
       which
 
-      alejandra
-
       zip
       xz
       unzip
