@@ -7,6 +7,7 @@
   imports = lib.imports [
     "common/alacritty"
     "common/fastfetch"
+    "common/fresh"
     "common/zen"
     "common/git"
     "common/home"
