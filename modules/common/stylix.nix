@@ -41,6 +41,10 @@
       lazygit.enable = true;
       noctalia.enable = true;
       yazi.enable = true;
+      zen-browser = {
+        enable = true;
+        profileNames = [ "default" ];
+      };
     };
   };
 }
