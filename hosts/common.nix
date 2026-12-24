@@ -11,7 +11,6 @@
     "system/locale"
     "system/audio"
     "system/virtualisation"
-    "gaming/steam"
     "system/desktop"
     "system/stylix"
   ];

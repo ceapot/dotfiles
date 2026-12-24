@@ -7,7 +7,6 @@
   imports = lib.imports [
     "common/alacritty"
     "common/fastfetch"
-    "common/firefox"
     "common/zen"
     "common/git"
     "common/home"
@@ -16,8 +15,6 @@
     "common/noctalia"
     "common/ssh"
     "common/equibop"
-    "common/easyeffects"
-    "common/vscode"
     "common/yazi"
     "common/fish"
     "common/atuin"
@@ -27,8 +24,6 @@
     "common/herdr"
     "common/opencode"
     "common/skills"
-
-    "gaming"
   ];
 
   home = {
