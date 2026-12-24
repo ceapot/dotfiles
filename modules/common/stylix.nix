@@ -14,6 +14,12 @@
     base16Scheme = config.scheme;
     polarity = "dark";
 
+    icons = {
+      enable = true;
+      package = pkgs.colloid-icon-theme;
+      dark = config.icon_theme;
+    };
+
     fonts = {
       monospace = {
         name = config.font;
