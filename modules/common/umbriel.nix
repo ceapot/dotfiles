@@ -108,7 +108,7 @@
         "eDP-1".workspaces = 9;
       }
       // lib.optionalAttrs (homeName == "laptop") {
-        "AOC 22V2WG5 0x000000A6" = {
+        "HDMI-A-2" = {
           mode = "1920x1080@75";
           color_profile = "edid";
           sdr_gamut = "srgb";
