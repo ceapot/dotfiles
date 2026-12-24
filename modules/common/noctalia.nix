@@ -49,8 +49,10 @@
         widget_order = [
           "clock@DP-3"
           "clock@eDP-1"
+          "clock@HDMI-A-2"
           "lockscreen-login-box@DP-3"
           "lockscreen-login-box@eDP-1"
+          "lockscreen-login-box@HDMI-A-2"
         ];
         widget = {
           "clock@DP-3" = {
@@ -77,6 +79,18 @@
               background = false;
             };
           };
+          "clock@HDMI-A-2" = {
+            type = "clock";
+            output = "HDMI-A-2";
+            cx = 960.0;
+            cy = 473.0;
+            box_width = 480.0;
+            box_height = 160.0;
+            settings = {
+              format = "{:%-I:%M}";
+              background = false;
+            };
+          };
           "lockscreen-login-box@DP-3" = {
             type = "login_box";
             output = "DP-3";
@@ -91,6 +105,17 @@
           "lockscreen-login-box@eDP-1" = {
             type = "login_box";
             output = "eDP-1";
+            cx = 960.0;
+            cy = 600.0;
+            settings = {
+              layout = "compact";
+              show_unlock_hint = false;
+              background_opacity = 0.0;
+            };
+          };
+          "lockscreen-login-box@HDMI-A-2" = {
+            type = "login_box";
+            output = "HDMI-A-2";
             cx = 960.0;
             cy = 600.0;
             settings = {
