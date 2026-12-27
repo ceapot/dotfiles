@@ -15,6 +15,8 @@
         follow_active_buffer = true;
         width = "28%";
       };
+
+      plugins.git_explorer.settings.color_names = true;
     };
   };
 }
