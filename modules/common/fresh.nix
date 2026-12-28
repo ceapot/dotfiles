@@ -1,11 +1,7 @@
-{ pkgs, ... }:
-{
+_: {
   programs.fresh-editor = {
     enable = true;
     mutableSettings = true;
-    package = pkgs.fresh-editor.overrideAttrs (_: {
-      doCheck = false;
-    });
 
     settings = {
       version = 1;

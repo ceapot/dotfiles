@@ -63,6 +63,8 @@ let
         packages = [
           pkgs.nixfmt
           pkgs.home-manager
+          pkgs.deadnix
+          pkgs.statix
         ];
         shellHook = ''
           export PS1='\[\e[1;32m\][${system}:\w]\$\[\e[0m\] '

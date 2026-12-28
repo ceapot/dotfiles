@@ -39,7 +39,7 @@ jobs:
 
       - name: Format check
         run: |
-          nix shell nixpkgs#nixfmt --command \
+          nix develop --command \
             find . -name "*.nix" -not -path "./.git/*" -not -name "result" \
             -exec nixfmt --check {} +
 
@@ -51,8 +51,13 @@ jobs:
           nix eval --raw .#homeConfigurations.desktop.activationPackage.drvPath
           nix eval --raw .#homeConfigurations.laptop.activationPackage.drvPath
 
+      - name: NixOS configurations
+        run: |
+          nix eval --raw .#nixosConfigurations.desktop.config.system.build.toplevel.drvPath
+          nix eval --raw .#nixosConfigurations.laptop.config.system.build.toplevel.drvPath
+
       - name: Deadnix
-        run: nix shell nixpkgs#deadnix --command deadnix --exclude result
+        run: nix develop --command deadnix --exclude result
 
       - name: Statix
-        run: nix shell nixpkgs#statix --command statix check
+        run: nix develop --command statix check

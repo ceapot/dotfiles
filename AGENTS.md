@@ -22,11 +22,11 @@ Read `SCHEMA` and `ME` only when you write to the vault. Never edit wiki pages. 
 ## Verification
 
 ```sh
-nix shell nixpkgs#nixfmt --command \
+nix develop --command \
   find . -name "*.nix" -not -path "./.git/*" -not -name "result" -exec nixfmt --check {} +
 nix flake check --no-build
-nix shell nixpkgs#deadnix --command deadnix --exclude result
-nix shell nixpkgs#statix --command statix check
+nix develop --command deadnix --exclude result
+nix develop --command statix check
 nix build .#nixosConfigurations.<host>.config.system.build.toplevel --dry-run
 nix build .#homeConfigurations.<home>.activationPackage --dry-run
 ```
