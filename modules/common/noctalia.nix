@@ -1,4 +1,26 @@
 { config, ... }:
+let
+  mkClock = output: cx: cy: {
+    type = "clock";
+    inherit output cx cy;
+    box_width = 480.0;
+    box_height = 160.0;
+    settings = {
+      format = "{:%-I:%M}";
+      background = false;
+    };
+  };
+
+  mkLoginBox = output: cx: cy: {
+    type = "login_box";
+    inherit output cx cy;
+    settings = {
+      layout = "compact";
+      show_unlock_hint = false;
+      background_opacity = 0.0;
+    };
+  };
+in
 {
   programs.noctalia = {
     enable = true;
@@ -55,75 +77,12 @@
           "lockscreen-login-box@HDMI-A-2"
         ];
         widget = {
-          "clock@DP-3" = {
-            type = "clock";
-            output = "DP-3";
-            cx = 1280.0;
-            cy = 653.0;
-            box_width = 480.0;
-            box_height = 160.0;
-            settings = {
-              format = "{:%-I:%M}";
-              background = false;
-            };
-          };
-          "clock@eDP-1" = {
-            type = "clock";
-            output = "eDP-1";
-            cx = 960.0;
-            cy = 473.0;
-            box_width = 480.0;
-            box_height = 160.0;
-            settings = {
-              format = "{:%-I:%M}";
-              background = false;
-            };
-          };
-          "clock@HDMI-A-2" = {
-            type = "clock";
-            output = "HDMI-A-2";
-            cx = 960.0;
-            cy = 473.0;
-            box_width = 480.0;
-            box_height = 160.0;
-            settings = {
-              format = "{:%-I:%M}";
-              background = false;
-            };
-          };
-          "lockscreen-login-box@DP-3" = {
-            type = "login_box";
-            output = "DP-3";
-            cx = 1280.0;
-            cy = 780.0;
-            settings = {
-              layout = "compact";
-              show_unlock_hint = false;
-              background_opacity = 0.0;
-            };
-          };
-          "lockscreen-login-box@eDP-1" = {
-            type = "login_box";
-            output = "eDP-1";
-            cx = 960.0;
-            cy = 600.0;
-            settings = {
-              layout = "compact";
-              show_unlock_hint = false;
-              background_opacity = 0.0;
-            };
-          };
-          "lockscreen-login-box@HDMI-A-2" = {
-            type = "login_box";
-            output = "HDMI-A-2";
-            cx = 960.0;
-            cy = 600.0;
-            settings = {
-              layout = "compact";
-              show_unlock_hint = false;
-              background_opacity = 0.0;
-            };
-          };
+          "clock@DP-3" = mkClock "DP-3" 1280.0 653.0;
+          "clock@eDP-1" = mkClock "eDP-1" 960.0 473.0;
+          "clock@HDMI-A-2" = mkClock "HDMI-A-2" 960.0 473.0;
+          "lockscreen-login-box@DP-3" = mkLoginBox "DP-3" 1280.0 780.0;
+          "lockscreen-login-box@eDP-1" = mkLoginBox "eDP-1" 960.0 600.0;
+          "lockscreen-login-box@HDMI-A-2" = mkLoginBox "HDMI-A-2" 960.0 600.0;
         };
       };
 

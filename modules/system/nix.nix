@@ -1,5 +1,4 @@
 {
-  config,
   inputs,
   lib,
   ...
@@ -19,7 +18,6 @@
       trusted-users = [
         "root"
         "@wheel"
-        config.username
       ];
 
       log-lines = lib.mkDefault 25;
