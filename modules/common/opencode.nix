@@ -1,6 +1,9 @@
-_: {
+{ pkgs, ... }:
+{
   programs.opencode = {
     enable = true;
+
+    extraPackages = [ pkgs.nodejs ];
 
     cli = {
       theme = {
