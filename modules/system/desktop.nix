@@ -14,6 +14,8 @@ in
     };
   };
 
+  services.gvfs.enable = true;
+
   services.greetd = {
     enable = true;
     settings = {
