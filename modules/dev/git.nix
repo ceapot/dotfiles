@@ -1,0 +1,48 @@
+{
+  config,
+  ...
+}:
+{
+  programs.git = {
+    enable = true;
+    lfs.enable = true;
+    signing = {
+      format = "ssh";
+      key = "~/.ssh/id_ed25519.pub";
+      signByDefault = true;
+    };
+
+    settings = {
+      user.name = config.git_username;
+      user.email = config.git_usermail;
+
+      init.defaultBranch = "main";
+      push.autoSetupRemote = true;
+      pull.rebase = true;
+      credential.helper = "pass";
+    };
+
+    settings.alias = {
+      br = "branch";
+      co = "checkout";
+      st = "status";
+      ls = "log --pretty=format:\"%C(yellow)%h%Cred%d %Creset%s%Cblue [%cn]\" --decorate";
+      ll = "log --pretty=format:\"%C(yellow)%h%Cred%d %Creset%s%Cblue [%cn]\" --decorate --numstat";
+      cm = "commit -m";
+      ca = "commit -am";
+      dc = "diff --cached";
+      amend = "commit --amend -m";
+
+      update = "submodule update --init --recursive";
+      foreach = "submodule foreach";
+    };
+  };
+
+  programs.delta = {
+    enable = true;
+    enableGitIntegration = true;
+    options = {
+      features = "side-by-side";
+    };
+  };
+}
