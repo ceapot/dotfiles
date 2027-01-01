@@ -135,7 +135,7 @@ let
 
     wayland_context=
     if [ -n "''${XDG_RUNTIME_DIR:-}" ] && [ -n "''${WAYLAND_DISPLAY:-}" ] && [ -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" ]; then
-      wayland_context="$XDG_RUNTIME_DIR/opencode-wayland-$.sock"
+      wayland_context="$XDG_RUNTIME_DIR/opencode-wayland-$$.sock"
     fi
 
     args=(
