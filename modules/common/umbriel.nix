@@ -90,6 +90,19 @@
         }
       ];
 
+      security_context_rule = [
+        {
+          match = {
+            sandbox_engine = "ceapot-bwrap";
+            app_id = "opencode";
+          };
+          allow_globals = [
+            "ext_data_control_manager_v1"
+            "zwlr_data_control_manager_v1"
+          ];
+        }
+      ];
+
       layer_rule = [
         {
           match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|window-switcher|desktop-widget-[^\"]*)$";

@@ -94,6 +94,30 @@ let
 
   bwrap = lib.getExe pkgs.bubblewrap;
 
+  waylandContext = pkgs.stdenv.mkDerivation {
+    pname = "opencode-wayland-context";
+    version = "1";
+    src = ./opencode-wayland-context.c;
+    dontUnpack = true;
+    nativeBuildInputs = [
+      pkgs.pkg-config
+      pkgs.wayland-scanner
+    ];
+    buildInputs = [ pkgs.wayland ];
+    buildPhase = ''
+      runHook preBuild
+      wayland-scanner client-header ${pkgs.wayland-protocols}/share/wayland-protocols/staging/security-context/security-context-v1.xml security-context-v1-client-protocol.h
+      wayland-scanner private-code ${pkgs.wayland-protocols}/share/wayland-protocols/staging/security-context/security-context-v1.xml security-context-v1-protocol.c
+      $CC -O2 -Wall -I. -o opencode-wayland-context $src security-context-v1-protocol.c $(pkg-config --cflags --libs wayland-client)
+      runHook postBuild
+    '';
+    installPhase = ''
+      runHook preInstall
+      install -Dm755 opencode-wayland-context $out/bin/opencode-wayland-context
+      runHook postInstall
+    '';
+  };
+
   opencodeSandbox = pkgs.writeShellScriptBin "opencode" ''
     set -eu
 
@@ -108,6 +132,11 @@ let
     fi
 
     mkdir -p "$HOME/.local/share/opencode" "$HOME/.local/state/opencode" "$HOME/.cache/opencode" "$HOME/.cache/nix" "$HOME/.hindsight"
+
+    wayland_context=
+    if [ -n "''${XDG_RUNTIME_DIR:-}" ] && [ -n "''${WAYLAND_DISPLAY:-}" ] && [ -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" ]; then
+      wayland_context="$XDG_RUNTIME_DIR/opencode-wayland-$.sock"
+    fi
 
     args=(
       --unshare-all
@@ -153,6 +182,11 @@ let
 
     if [ -S "''${SSH_AUTH_SOCK:-}" ]; then
       args+=(--bind "$SSH_AUTH_SOCK" "$SSH_AUTH_SOCK")
+    fi
+
+    if [ -n "$wayland_context" ]; then
+      args+=(--bind "$wayland_context" /tmp/xdg-runtime/wayland-0 --setenv WAYLAND_DISPLAY wayland-0)
+      exec ${waylandContext}/bin/opencode-wayland-context "$wayland_context" ceapot-bwrap opencode -- ${bwrap} "''${args[@]}" ${opencode} --standalone "$@"
     fi
 
     exec ${bwrap} "''${args[@]}" ${opencode} --standalone "$@"
