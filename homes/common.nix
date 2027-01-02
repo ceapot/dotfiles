@@ -37,7 +37,7 @@
       k9s
       talosctl
       chromium
-      cursor-cli
+      grok-build
     ];
   };
 
