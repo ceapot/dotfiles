@@ -121,6 +121,7 @@ in
       plugins = [
         "@dietrichgebert/ponytail"
         "@vectorize-io/hindsight-coding-agents"
+        "@rama_nigg/open-cursor"
       ];
       inherit permissions policies;
     };
